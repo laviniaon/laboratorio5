@@ -1,9 +1,15 @@
-package lab5q2ppp;
-public class Main {
-    public static void main(String[] args) {
-        CarrinhoCompras carrinho = new CarrinhoCompras();
-        carrinho.adicionaItem(new Item("Notebook", 3500.00));
+package lab5q3ppp;
 
-        carrinho.realizaPagamento(new PixPagamento(), new SedexFrete());
+public class Main{
+    public static void main(String[] args) {
+        CentralEstacaoTempo cet = new CentralEstacaoTempo();
+        
+        PrefeituraUberlandia prefeitura = new PrefeituraUberlandia();
+        AeroportoUberlandia aeroporto = new AeroportoUberlandia();
+
+        cet.registrarObservador(prefeitura);
+        cet.registrarObservador(aeroporto);
+
+        cet.setMedicoes(28.5, 25.0, 45.2);
     }
 }
