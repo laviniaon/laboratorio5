@@ -1,15 +1,17 @@
-package lab5q3ppp;
+package lab5q4ppp;
 
 public class Main{
     public static void main(String[] args) {
-        CentralEstacaoTempo cet = new CentralEstacaoTempo();
-        
-        PrefeituraUberlandia prefeitura = new PrefeituraUberlandia();
-        AeroportoUberlandia aeroporto = new AeroportoUberlandia();
+        AcaoBroker broker = new AcaoBroker();
+        Acao petr4 = new Acao("PETR4", 30.0);
 
-        cet.registrarObservador(prefeitura);
-        cet.registrarObservador(aeroporto);
+        Investidor i1 = new Investidor("Lavínia", 25.0, 35.0, broker);
+        Investidor i2 = new Investidor("Lucas", 28.0, 32.0, broker);
 
-        cet.setMedicoes(28.5, 25.0, 45.2);
+        petr4.registrarInvestidor(i1);
+        petr4.registrarInvestidor(i2);
+
+        petr4.setPreco(31.0);
+        petr4.setPreco(36.0);
     }
 }
