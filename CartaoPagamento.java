@@ -1,4 +1,4 @@
-package lab5ppp;
+package lab5q2ppp;
 
 public class CartaoPagamento implements PagamentoStrategy {
     @Override

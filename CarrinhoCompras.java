@@ -1,5 +1,4 @@
-package lab5ppp;
-
+package lab5q2ppp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,8 +21,12 @@ public class CarrinhoCompras {
         return total;
     }
 
-    public void realizaPagamento(PagamentoStrategy pagamentoStrategy) {
-        double total = calculaTotal();
-        pagamentoStrategy.pagar(total);
+    public double calculaFrete(FreteStrategy freteStrategy) {
+        return freteStrategy.calcular(calculaTotal());
+    }
+
+    public void realizaPagamento(PagamentoStrategy pagamentoStrategy, FreteStrategy freteStrategy) {
+        double totalComFrete = calculaTotal() + calculaFrete(freteStrategy);
+        pagamentoStrategy.pagar(totalComFrete);
     }
 }
